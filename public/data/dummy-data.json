@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "folders": [
+    {
+      "id": "fld_steuern",
+      "index": "A1",
+      "title": "Steuern",
+      "color": "#ef4444",
+      "folderType": "Falken 9984030, A4 8cm",
+      "registerType": "Pagna 32007-20, 12-teilig, A4+",
+      "chapters": [
+        "Einkommensteuer",
+        "Bescheide",
+        "Belege Werbungskosten",
+        "Belege Sonderausgaben",
+        "Handwerkerrechnungen",
+        "Spendenquittungen",
+        "Kapitalerträge",
+        "Grundsteuer",
+        "Schriftverkehr Finanzamt",
+        "Vorauszahlungen",
+        "Steuerberater",
+        "Sonstiges"
+      ]
+    },
+    {
+      "id": "fld_versicherung",
+      "index": "A2",
+      "title": "Versicherungen",
+      "color": "#3b82f6",
+      "folderType": "Falken 9984162, A4 5cm",
+      "registerType": "Pagna 32006-20, 10-teilig, A4+",
+      "chapters": [
+        "Haftpflicht",
+        "Hausrat",
+        "Rechtsschutz",
+        "Kranken",
+        "Pflege",
+        "Unfall",
+        "Berufsunfähigkeit",
+        "Lebensversicherung",
+        "Kfz",
+        "Schadensmeldungen"
+      ]
+    },
+    {
+      "id": "fld_wohnung",
+      "index": "B1",
+      "title": "Wohnung",
+      "color": "#22c55e",
+      "folderType": "Falken 9984030, A4 8cm",
+      "registerType": "Pagna 32007-20, 12-teilig, A4+",
+      "chapters": [
+        "Mietvertrag",
+        "Nebenkostenabrechnungen",
+        "Strom",
+        "Gas",
+        "Wasser",
+        "Internet und Telefon",
+        "Rundfunkbeitrag",
+        "Hausordnung",
+        "Übergabeprotokolle",
+        "Reparaturen",
+        "Schriftverkehr Vermieter",
+        "Sonstiges"
+      ]
+    },
+    {
+      "id": "fld_fahrzeug",
+      "index": "B2",
+      "title": "Fahrzeug",
+      "color": "#f97316",
+      "folderType": "Falken 9984162, A4 5cm",
+      "registerType": "Pagna 32006-20, 10-teilig, A4+",
+      "chapters": [
+        "Kaufvertrag",
+        "Zulassung",
+        "Kfz-Versicherung",
+        "Kfz-Steuer",
+        "Hauptuntersuchung",
+        "Inspektionen",
+        "Reparaturen",
+        "Reifen",
+        "Tankbelege",
+        "Sonstiges"
+      ]
+    },
+    {
+      "id": "fld_gesundheit",
+      "index": "C1",
+      "title": "Gesundheit",
+      "color": "#14b8a6",
+      "folderType": "Falken 9984162, A4 5cm",
+      "registerType": "Pagna 32006-20, 10-teilig, A4+",
+      "chapters": [
+        "Krankenkasse",
+        "Arztbriefe",
+        "Befunde",
+        "Rezepte",
+        "Zahnarzt",
+        "Brille und Sehhilfen",
+        "Impfungen",
+        "Rechnungen",
+        "Erstattungen",
+        "Vorsorge"
+      ]
+    },
+    {
+      "id": "fld_arbeit",
+      "index": "D1",
+      "title": "Arbeit",
+      "color": "#6b7280",
+      "folderType": "Falken 9984030, A4 8cm",
+      "registerType": "Pagna 32007-20, 12-teilig, A4+",
+      "chapters": [
+        "Arbeitsvertrag",
+        "Gehaltsabrechnungen",
+        "Zeugnisse",
+        "Fortbildungen",
+        "Urlaubsanträge",
+        "Sozialversicherung",
+        "Betriebliche Altersvorsorge",
+        "Reisekosten",
+        "Bewerbungen",
+        "Schriftverkehr",
+        "Rentenauskünfte",
+        "Sonstiges"
+      ]
+    }
+  ]
+}
