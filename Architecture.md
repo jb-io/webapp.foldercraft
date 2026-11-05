@@ -38,6 +38,7 @@ Etikettenbögen fremder Hersteller mit eigenem Raster.
 | A14 | **Ordner sortieren sich selbst nach Kennung** — Buchstabenteil alphabetisch, Zahlenteil numerisch („A2" vor „A10") | Eine Kennung *ist* die Ordnung im Regal; ein zusätzliches Sortierfeld wäre eine zweite Wahrheit daneben | `sortFolders()` läuft in `normalizeState` und in jedem `update`; leere Kennungen wandern ans Ende |
 | A15 | **Testsuite ohne Bundler**: `node --test` führt die `.ts`-Dateien direkt aus (Type-Stripping ab Node 22.18). Die Oberfläche wird über das DevTools-Protokoll gegen das vorhandene Chrome geprüft | Ein zweiter Werkzeugstapel nur für Tests wäre Aufwand ohne Gegenwert; so prüft die Suite exakt die Dateien, die auch ausgeliefert werden. Für die Oberfläche hätte ein E2E-Framework mehr Abhängigkeiten als die App selbst (A2) | Verlangt rein löschbare Syntax (`erasableSyntaxOnly`), Importe mit echter Endung (`./foo.ts`) und Typimporte als `import type`. `scripts/screenshots.mjs` erzeugt die Bilder der README auf demselben Weg |
 | A16 | **Veröffentlichung über GitHub Actions auf GitHub Pages**, Typprüfung und Tests laufen vorher | Ein roter Lauf soll nichts veröffentlichen; die Seite ist die Anleitung zum Ausprobieren | `.github/workflows/pages.yml` bei jedem Push nach `master`; die Site steht einmalig in den Repository-Einstellungen auf „GitHub Actions" |
+| A17 | **Eine Rubrik ist ein String mit bis zu drei Zeilen**, getrennt durch `\n` (`CHAPTER_MAX_LINES`, `normalizeChapter`); **das gedruckte Raster bleibt fest** | Eine Liste je Rubrik brächte eine Migration, aber keine neue Fähigkeit. Bestehende Dokumente sind unverändert gültig, deshalb bleibt es bei Schema 1. Die Zeilenhöhe muss zur Trennscheibe passen, darum darf Text sie nicht verändern | Überzählige Zeilen rücken in die dritte, statt verloren zu gehen. Bei `.contents-row` schneidet `overflow: hidden` ab, was nicht passt: drei Zeilen passen mit den Vorgabemaßen auf das 12er-Raster, sehr lange Zeilen oder eine größere Schrift können abgeschnitten werden |
 
 ## 3. Aufbau
 
@@ -81,7 +82,8 @@ Ein `Folder` trägt `index` (Kennung, bis drei Zeichen A–Z0–9), `title`,
 `color`, die Verweise `folderType` und `registerType` sowie `chapters` — die
 Rubrikenbeschriftungen. **Die Länge von `chapters` folgt immer dem
 Registertyp**; `normalizeState` füllt auf und schneidet ab, damit das
-gedruckte Raster zur Trennscheibe im Ordner passt.
+gedruckte Raster zur Trennscheibe im Ordner passt. Eine einzelne Rubrik hat
+bis zu drei Zeilen, getrennt durch `\n` (A17).
 
 `AppConfig` enthält `colors`, `folderTypes` (Bezeichnung + gedruckte Breite),
 `registerTypes` (Bezeichnung + Anzahl) und die beiden Maßsätze `spine` und

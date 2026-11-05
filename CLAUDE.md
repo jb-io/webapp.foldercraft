@@ -77,6 +77,8 @@ Exportformat — `FolderCraftDoc` in `src/core/types.ts`:
   Registertypen und alle Druckmaße wandern mit dem Export mit.
 - **`folder.chapters` folgt immer dem Registertyp.** Auffüllen und Abschneiden
   passiert in `normalizeState` und im Editor — nicht beim Drucken.
+- **Eine Rubrik hat bis zu drei Zeilen**, getrennt durch `\n` (A17). Die
+  Druckzeile wächst dadurch nicht: ihre Höhe gehört der Trennscheibe.
 - **Verweise statt Werte**: `folderType`/`registerType` zeigen auf
   Bezeichnungen in der Konfiguration. Unbekannt ⇒ stiller Rückfall auf den
   ersten Typ (`folderTypeOf`, `registerCountOf`).

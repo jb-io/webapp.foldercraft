@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { importJson } from '../src/core/storage.ts';
-import { registerCountOf } from '../src/core/model.ts';
+import { CHAPTER_MAX_LINES, registerCountOf } from '../src/core/model.ts';
 
 const state = importJson(readFileSync(new URL('../public/data/dummy-data.json', import.meta.url), 'utf8'));
 
@@ -39,4 +39,9 @@ test('Beispieldaten haben keine leere Rubrik und keine doppelte Kennung', () => 
       assert.ok(chapter.trim().length > 0, `${folder.title}, Rubrik ${i + 1} ist leer`);
     }
   }
+});
+
+test('Beispieldaten zeigen mehrzeilige Rubriken bis zur Höchstzahl', () => {
+  const lineCounts = state.folders.flatMap((f) => f.chapters).map((c) => c.split('\n').length);
+  assert.equal(Math.max(...lineCounts), CHAPTER_MAX_LINES);
 });

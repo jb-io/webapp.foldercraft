@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-  DEFAULT_CONFIG, SCHEMA_VERSION, copyTitleFor, createFolder, duplicateFolder,
+  DEFAULT_CONFIG, SCHEMA_VERSION, copyTitleFor, createFolder, duplicateFolder, limitChapterLines, normalizeChapter,
   emptyState, nextFreeIndex, normalizeConfig, normalizeIndex, normalizeState,
   registerCountOf,
 } from '../src/core/model.ts';
@@ -119,4 +119,27 @@ test('normalizeIndex erzwingt das Format', () => {
   assert.equal(normalizeIndex(' a-1 '), 'A1');
   assert.equal(normalizeIndex('abcd'), 'ABC');
   assert.equal(normalizeIndex(undefined), '');
+});
+
+test('normalizeChapter behält bis zu drei Zeilen und räumt Leerraum auf', () => {
+  assert.equal(normalizeChapter('  Belege \r\n Werbungskosten\n'), 'Belege\nWerbungskosten');
+  assert.equal(normalizeChapter('Eins\n\nDrei'), 'Eins\n\nDrei');
+  assert.equal(normalizeChapter(42), '');
+});
+
+test('normalizeChapter rückt überzählige Zeilen in die dritte', () => {
+  assert.equal(normalizeChapter('A\nB\nC\nD\n\nE'), 'A\nB\nC D E');
+  assert.equal(normalizeChapter('\n\n\nA\nB\nC\n\n'), 'A\nB\nC', 'Leerzeilen außen zählen nicht');
+});
+
+test('limitChapterLines lässt einen frisch getippten Zeilenumbruch stehen', () => {
+  assert.equal(limitChapterLines('A\n'), 'A\n');
+  assert.equal(limitChapterLines('A\nB\n'), 'A\nB\n');
+  assert.equal(limitChapterLines('A\nB\nC\nD'), 'A\nB\nC D');
+});
+
+test('normalizeState begrenzt mehrzeilige Rubriken beim Import', () => {
+  const state = normalizeState({ version: 1, folders: [{ chapters: ['A\nB\nC\nD', 'E\nF'] }] });
+  assert.equal(state.folders[0].chapters[0], 'A\nB\nC D');
+  assert.equal(state.folders[0].chapters[1], 'E\nF');
 });

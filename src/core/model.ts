@@ -21,6 +21,9 @@ export const INDEX_FORMAT = {
   description: 'bis 3 Zeichen: Buchstaben und Zahlen',
 };
 
+/** So viele Zeilen darf eine Rubrik haben (Architecture.md, A17). */
+export const CHAPTER_MAX_LINES = 3;
+
 /**
  * Auslieferungsvorgaben: Farben aus dem Handel gebräuchlicher Ordnerrücken,
  * zwei Falken-Ordnerbreiten und zwei Pagna-Register. Der Anwender ändert das
@@ -168,6 +171,24 @@ export function normalizeIndex(value: unknown): string {
 }
 
 /**
+ * Bringt eine Rubrik auf höchstens `CHAPTER_MAX_LINES` Zeilen. Überzählige
+ * Zeilen rücken in die letzte erlaubte — eingefügter Text geht so nicht
+ * verloren. Läuft auch während der Eingabe und lässt Leerraum deshalb stehen:
+ * ein gerade getippter Zeilenumbruch muss die nächste Eingabe überleben.
+ */
+export function limitChapterLines(value: string): string {
+  const lines = value.replace(/\r\n?/g, '\n').split('\n');
+  if (lines.length <= CHAPTER_MAX_LINES) return lines.join('\n');
+  const rest = lines.slice(CHAPTER_MAX_LINES - 1).map((line) => line.trim()).filter(Boolean).join(' ');
+  return [...lines.slice(0, CHAPTER_MAX_LINES - 1), rest].join('\n');
+}
+
+/** Rubrik auf ihre gespeicherte Form bringen (Eingabe wie Import). */
+export function normalizeChapter(value: unknown): string {
+  return limitChapterLines(str(value).trim()).split('\n').map((line) => line.trim()).join('\n');
+}
+
+/**
  * Prüft ein importiertes Dokument und füllt fehlende Felder auf.
  *
  * **Einziger Eingang für fremde Daten** — localStorage, Dateiimport und
@@ -200,7 +221,7 @@ function normalizeFolder(input: unknown, config: AppConfig): Folder {
   const folderType = str(raw.folderType) || str(raw.width) || config.folderTypes[0]?.label || '';
   const registerType = str(raw.registerType) || registerTypeForCount(raw.chapterCount, config);
   const count = registerCountOf(registerType, config);
-  const chapters = Array.isArray(raw.chapters) ? raw.chapters.map((c) => str(c)) : [];
+  const chapters = Array.isArray(raw.chapters) ? raw.chapters.map((c) => normalizeChapter(c)) : [];
   return {
     id: str(raw.id) || createId('fld'),
     index: normalizeIndex(raw.index),

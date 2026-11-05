@@ -4,9 +4,11 @@
  * Rubriken zusammen — sie werden am Stück gepflegt und am Stück gespeichert.
  */
 import { useEffect, useMemo, useState } from 'react';
-import type { FormEvent } from 'react';
+import type { FormEvent, KeyboardEvent } from 'react';
 
-import { INDEX_FORMAT, normalizeIndex, registerCountOf } from '../../core/model.ts';
+import {
+  CHAPTER_MAX_LINES, INDEX_FORMAT, limitChapterLines, normalizeChapter, normalizeIndex, registerCountOf,
+} from '../../core/model.ts';
 import type { AppConfig, Folder } from '../../core/types.ts';
 import { IconClose } from './Icons.tsx';
 
@@ -43,9 +45,20 @@ export default function FolderEditor({ folder, config, isNew, onSave, onCancel }
   const setChapter = (at: number, text: string) => {
     setDraft((previous) => {
       const chapters = [...previous.chapters];
-      chapters[at] = text;
+      chapters[at] = limitChapterLines(text);
       return { ...previous, chapters };
     });
+  };
+
+  /**
+   * Enter in der letzten erlaubten Zeile tut nichts. Ohne diese Sperre griffe
+   * erst `limitChapterLines` — und der Cursor spränge ans Textende.
+   */
+  const blockExtraLine = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key !== 'Enter') return;
+    const { value, selectionStart, selectionEnd } = event.currentTarget;
+    const replacesBreak = value.slice(selectionStart, selectionEnd).includes('\n');
+    if (!replacesBreak && value.split('\n').length >= CHAPTER_MAX_LINES) event.preventDefault();
   };
 
   const submit = (event: FormEvent) => {
@@ -54,7 +67,7 @@ export default function FolderEditor({ folder, config, isNew, onSave, onCancel }
       ...draft,
       index: normalizeIndex(draft.index),
       title: draft.title.trim(),
-      chapters: Array.from({ length: count }, (_, i) => (draft.chapters[i] ?? '').trim()),
+      chapters: Array.from({ length: count }, (_, i) => normalizeChapter(draft.chapters[i])),
     });
   };
 
@@ -128,14 +141,16 @@ export default function FolderEditor({ folder, config, isNew, onSave, onCancel }
           </div>
 
           <fieldset className="field">
-            <legend>Rubriken <span className="tiny muted">({count} Register)</span></legend>
+            <legend>Rubriken <span className="tiny muted">({count} Register, je bis zu {CHAPTER_MAX_LINES} Zeilen)</span></legend>
             <div className="chapters">
               {Array.from({ length: count }, (_, i) => (
                 <label key={i} className="chapter">
                   <span className="chapter-number">{i + 1}</span>
-                  <input
+                  <textarea
                     value={draft.chapters[i] ?? ''}
                     onChange={(e) => setChapter(i, e.target.value)}
+                    onKeyDown={blockExtraLine}
+                    rows={(draft.chapters[i] ?? '').split('\n').length}
                     placeholder={`Rubrik ${i + 1}`}
                   />
                 </label>

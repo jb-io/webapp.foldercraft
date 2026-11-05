@@ -75,7 +75,7 @@ beschriftet sind.
 | **Farbe** | die Fläche hinter der Kennung — aus deiner Farbliste |
 | **Ordnertyp** | bestimmt die **Breite** des gedruckten Schilds |
 | **Register** | bestimmt, **wie viele Rubriken** der Ordner hat |
-| **Rubriken** | die Beschriftung je Register, von oben nach unten |
+| **Rubriken** | die Beschriftung je Register, von oben nach unten — je bis zu drei Zeilen |
 
 Wechselst du das Register, bleiben die vorhandenen Beschriftungen stehen;
 es kommen nur Zeilen dazu oder fallen weg. Gespeichert wird erst mit

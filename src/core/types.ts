@@ -16,7 +16,10 @@ export interface Folder {
   folderType: string;
   /** Verweis auf `config.registerTypes[].name` — bestimmt die Rubrikenzahl. */
   registerType: string;
-  /** Beschriftung je Register; die Länge folgt dem Registertyp. */
+  /**
+   * Beschriftung je Register; die Länge folgt dem Registertyp. Ein Eintrag
+   * hat bis zu `CHAPTER_MAX_LINES` Zeilen, getrennt durch `\n` (A17).
+   */
   chapters: string[];
 }
 
