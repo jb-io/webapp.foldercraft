@@ -15,3 +15,9 @@ createRoot(document.getElementById('root')!).render(
     </HashRouter>
   </StrictMode>,
 );
+
+// Offline-Betrieb (Architecture.md, A18) — nur im Build, der Entwicklungsserver
+// hat keinen Service Worker. Schlägt es fehl, läuft die App eben nur mit Netz.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+}

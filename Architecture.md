@@ -1,6 +1,6 @@
 # Architektur — webapp.foldercraft
 
-Stand: 2026-09-21 · React + TypeScript auf framework-freiem Kern
+Stand: 2026-12-22 · React + TypeScript auf framework-freiem Kern
 
 Diese Datei hält die tragenden Entscheidungen fest und wird bei jeder
 Architekturänderung mit aktualisiert. Abgelöste Entscheidungen werden als
@@ -39,6 +39,7 @@ Etikettenbögen fremder Hersteller mit eigenem Raster.
 | A15 | **Testsuite ohne Bundler**: `node --test` führt die `.ts`-Dateien direkt aus (Type-Stripping ab Node 22.18). Die Oberfläche wird über das DevTools-Protokoll gegen das vorhandene Chrome geprüft | Ein zweiter Werkzeugstapel nur für Tests wäre Aufwand ohne Gegenwert; so prüft die Suite exakt die Dateien, die auch ausgeliefert werden. Für die Oberfläche hätte ein E2E-Framework mehr Abhängigkeiten als die App selbst (A2) | Verlangt rein löschbare Syntax (`erasableSyntaxOnly`), Importe mit echter Endung (`./foo.ts`) und Typimporte als `import type`. `scripts/screenshots.mjs` erzeugt die Bilder der README auf demselben Weg |
 | A16 | **Veröffentlichung über GitHub Actions auf GitHub Pages**, Typprüfung und Tests laufen vorher | Ein roter Lauf soll nichts veröffentlichen; die Seite ist die Anleitung zum Ausprobieren | `.github/workflows/pages.yml` bei jedem Push nach `master`; die Site steht einmalig in den Repository-Einstellungen auf „GitHub Actions" |
 | A17 | **Eine Rubrik ist ein String mit bis zu drei Zeilen**, getrennt durch `\n` (`CHAPTER_MAX_LINES`, `normalizeChapter`); **das gedruckte Raster bleibt fest** | Eine Liste je Rubrik brächte eine Migration, aber keine neue Fähigkeit. Bestehende Dokumente sind unverändert gültig, deshalb bleibt es bei Schema 1. Die Zeilenhöhe muss zur Trennscheibe passen, darum darf Text sie nicht verändern | Überzählige Zeilen rücken in die dritte, statt verloren zu gehen. Bei `.contents-row` schneidet `overflow: hidden` ab, was nicht passt: drei Zeilen passen mit den Vorgabemaßen auf das 12er-Raster, sehr lange Zeilen oder eine größere Schrift können abgeschnitten werden |
+| A18 | **Offline-Betrieb über einen eigenen Service Worker** (`src/sw/sw-vorlage.js`); `vite.config.ts` setzt beim Bau Dateiliste und Version ein | Die Daten liegen ohnehin im Browser — nur das Laden der Seite brauchte noch Netz. Rund 60 Zeilen statt Workbox samt Plugin | `assets/` kommt aus der Ablage, alles andere zuerst aus dem Netz (höchstens 3 s): neue Fassungen erscheinen beim nächsten Laden, ganz ohne Aktualisierungshinweis. Nur Ablagen mit dem Präfix `foldercraft-` anfassen, den Ursprung teilen sich mehrere Projekte. Nur im Build aktiv, braucht HTTPS oder `localhost` |
 
 ## 3. Aufbau
 
@@ -61,6 +62,7 @@ src/app/              React-Oberfläche
   pages/              je Route eine Seite: Ordner, Einstellungen, Daten, Druck
   components/         WelcomeDialog, FolderEditor, Icons
   print/              SpineSheet, ContentsSheet — die gedruckten Bögen
+src/sw/               sw-vorlage.js — Service Worker für den Offline-Betrieb (A18)
 public/data/          dummy-data.json — Beispieldaten im Import/Export-Format
 scripts/              screenshots.mjs erzeugt die Bilder der README (A15)
 test/                 node:test gegen src/core (führt .ts direkt aus)

@@ -45,6 +45,7 @@ src/core/      pure Logik: kein DOM, kein React, kein JSX
 src/core/types.ts  die fachlichen Typen — einzige Quelle, hier zuerst nachsehen
 src/app/       React-Oberfläche (Vite, Hash-Routing), .tsx
 src/app/print/ die gedruckten Bögen — dieselben Flächen wie die Vorschau
+src/sw/        Service Worker (Offline-Betrieb, A18), wird beim Bau zu dist/sw.js
 public/data/   dummy-data.json — Beispieldaten im Import/Export-Format
 test/          node:test, deckt ausschließlich src/core ab
 ```
@@ -129,6 +130,14 @@ Jeder Push nach `master` baut und veröffentlicht über
 Typprüfung und Tests laufen vor dem Bau — ein roter Lauf veröffentlicht nichts.
 Die Seite läuft unter einem Unterpfad, weil `vite.config.ts` `base: './'` setzt
 und die Navigation über Hash-Routen geht; beides nicht ohne Not ändern.
+
+## Offline-Betrieb
+
+Nach dem ersten Besuch läuft die Seite ohne Netz (A18). Der Bau trägt alle
+Dateien aus `dist/` selbst in `sw.js` ein — neue Dateien unter `public/`
+brauchen keinen Handgriff. **Nichts zur Laufzeit von fremden Servern laden**,
+das fehlt offline. Prüfen: `npm run build && npm run preview`, Seite einmal
+öffnen, Server beenden, neu laden.
 
 ## Prüfen von Oberflächenänderungen
 

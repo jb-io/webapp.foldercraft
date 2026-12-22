@@ -21,6 +21,10 @@ kein Konto und keine Anmeldung.
 **Direkt ausprobieren:** <https://jb-io.github.io/webapp.foldercraft/> — nichts
 zu installieren, nichts anzumelden.
 
+**Geht auch ohne Internet:** Nach dem ersten Besuch liegt die ganze App in
+deinem Browser. Dieselbe Adresse öffnet sich dann auch offline; neue Fassungen
+kommen von selbst, sobald du wieder Netz hast.
+
 ---
 
 ## Selbst betreiben
